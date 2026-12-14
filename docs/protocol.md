@@ -220,8 +220,11 @@ the whole study and reported.
 See `docs/power_analysis.md`. In short: simulation-based power for the
 primary interaction test, with variance components and practice effects
 estimated from the PEERS data and digit-span parameters from Woods et al.
-(2011). The recommended target is in that file; it depends on the assumed
-effect size, which is a judgement, not an estimate.
+(2011). Under those assumptions, 80% power needs about 100 enrolled per
+arm for a week-4 effect of d = 0.5 and about 250–300 per arm for d = 0.3;
+d = 0.2 is out of reach below 300 per arm. Proposed target for discussion:
+120 per arm (360 total). This depends on the effect size considered meaningful,
+which is a judgement, not an estimate.
 
 ## 11. Ethics and data management
 
