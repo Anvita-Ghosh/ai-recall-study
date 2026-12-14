@@ -1,0 +1,27 @@
+:root { --ink: #1d1d1f; --muted: #6b6b70; --line: #d8d8dc; --accent: #2f5d8a; --bg: #fafafa; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+header { padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; align-items: center; }
+footer { padding: 0.75rem 1.5rem; }
+footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: 0.85rem; }
+.badge { font-size: 0.8rem; color: #8a2f2f; border: 1px solid #e3b5b5; border-radius: 4px; padding: 0.1rem 0.5rem; }
+main { display: flex; gap: 1.5rem; padding: 1.5rem; min-height: 70vh; }
+#stage { flex: 1; max-width: 42rem; }
+#assistant { width: 18rem; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: #fff; align-self: flex-start; }
+#assistant h2 { font-size: 1rem; margin: 0 0 0.25rem; }
+.note { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.75rem; }
+#assistant-log p { background: #eef3f8; border-radius: 6px; padding: 0.5rem; font-size: 0.9rem; }
+#assistant-actions button { display: block; width: 100%; margin-top: 0.5rem; }
+button { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 6px; cursor: pointer; }
+button.secondary { background: #fff; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+label { display: block; margin: 0.75rem 0 0.25rem; }
+input, select, textarea { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 4px; width: 100%; }
+textarea { min-height: 8rem; }
+.big { font-size: 3rem; text-align: center; padding: 3rem 0; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.choices label { display: flex; gap: 0.5rem; align-items: center; margin: 0.3rem 0; }
+.choices input { width: auto; }
+.row { display: flex; gap: 1rem; }
+.row > div { flex: 1; }
+pre { white-space: pre-wrap; font-size: 0.75rem; background: #fff; border: 1px solid var(--line); padding: 0.5rem; max-height: 12rem; overflow: auto; }

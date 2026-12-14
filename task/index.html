@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory tasks – PROTOTYPE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>Memory tasks</strong>
+  <span class="badge">PROTOTYPE – not an approved study instrument</span>
+</header>
+
+<main>
+  <section id="stage" aria-live="polite"></section>
+
+  <aside id="assistant" hidden>
+    <h2>Study assistant</h2>
+    <p class="note">Scripted demo: fixed responses, no AI model is called.</p>
+    <div id="assistant-log"></div>
+    <div id="assistant-actions"></div>
+  </aside>
+</main>
+
+<footer>
+  Runs entirely in this browser. Nothing is sent anywhere; data leave only
+  when you press <em>Download CSV</em>.
+</footer>
+
+<script src="stimuli.js"></script>
+<script src="task.js"></script>
+</body>
+</html>
