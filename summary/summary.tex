@@ -1,0 +1,139 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\sect}[1]{\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
+\definecolor{warn}{HTML}{8A2F2F}
+
+\begin{document}
+
+{\LARGE\bfseries AI-Induced Cognitive Bias and Its Effects on Learning}\\[2pt]
+{\large A design package for a 4-week randomised experiment on AI assistance and unaided recall}\\[3pt]
+Anvita Ghosh \quad$\cdot$\quad \url{https://github.com/Anvita-Ghosh/ai-recall-study} \quad$\cdot$\quad December 2026
+
+\vspace{3pt}
+\fcolorbox{warn}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\color{warn}
+\textbf{Status:} study design only. No participants, no study data, no results about AI and memory.
+IRB documents are unsubmitted drafts. Real data shown below come from a public dataset collected by
+others with \emph{no AI condition}; everything about the planned study's arms is simulated.}}
+
+\sect{Research question}
+When students repeatedly learn with an AI assistant available, does their \emph{unaided} delayed recall
+change over weeks compared with learning without AI; does any change persist after the assistant is
+withdrawn; and is it larger for people who offload more? The question builds on work on memory for
+externally stored information (Sparrow et al., 2011), cognitive offloading (Risko \& Gilbert, 2016), a
+field experiment in which removing unrestricted GPT-4 access was followed by lower performance
+(Bastani et al., 2025), and an EEG preprint on repeated LLM-assisted writing (Kosmyna et al., 2025,
+not peer reviewed). \textbf{H1 (primary):} delayed recall declines more across weeks 1--4 with AI
+always available than with no AI (condition $\times$ week). \textbf{H2:} in week 4, the withdrawn arm
+lies between the other two. \textbf{H3:} more offloading predicts a steeper decline.
+
+\sect{Design}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Design & Between-subjects, 3 arms, randomised 1:1:1 (permuted blocks, stratified by prior AI use) \\
+Arms & \texttt{no\_ai}: never; \texttt{ai\_always}: assistant in weeks 1--4; \texttt{ai\_withdrawn}: weeks 1--3, removed in week 4 (washout) \\
+Schedule & 4 weekly sessions ($\approx$40 min) + 24-h online delayed test after each ($\approx$10 min) \\
+Session & attention check; forward/backward digit span; 2 $\times$ 15-word lists with immediate typed free recall; short passage + quiz; attention check; effort (1--7). Assistant only during study phases, never during tests \\
+Primary outcome & 24-h delayed free recall (proportion of 30 words), unaided in all arms \\
+Secondary & immediate recall; digit span (longest length passed); quiz at 0 h and 24 h; offloading index (share of lists where the assistant was used) \\
+Covariates & baseline (week-1) forward span; prior AI use; major; effort; AI use outside the study (weekly self-report) \\
+Controls & Latin-square list/quiz versions over weeks; blind automated scoring; exclusion rules fixed in advance (fail attention checks in $\ge$2 sessions; delayed test outside 20--28 h; self-reported aids); attrition handled by likelihood-based mixed model plus pattern-mixture sensitivity \\
+Threats & demand effects (neutral cover story, effort covariate); practice (modelled, equal across arms); differential dropout (equal pay schedule, monitored); contamination (outside-AI self-report, per-protocol sensitivity) \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\sect{Analysis plan (pre-registration style)}
+Primary model (statsmodels MixedLM, REML):
+\texttt{recall\_24h $\sim$ condition $\times$ week + baseline\_span + prior\_AI + (1 | participant)},
+with \texttt{no\_ai} as reference and week centred at 0. The \textbf{primary contrast} is the
+\texttt{ai\_always} $\times$ week coefficient (two-sided, $\alpha=.05$, single confirmatory test).
+Effect sizes: raw slope difference with 95\% CI, and the model-implied week-4 difference standardised
+by $\sqrt{\sigma^2_{\text{participant}}+\sigma^2_{\text{residual}}}$ (d, 95\% CI). Secondary tests S1
+(week 4, withdrawn $-$ none), S2 (week 4, withdrawn $-$ always) and S3 (offloading $\times$ week, AI arms)
+use Holm correction. Robustness: binomial GLMM, random slopes for week. The pipeline is tested on
+simulated data: with no planted effect it rejects at about the nominal rate; with a planted effect it
+recovers it within its confidence interval (\texttt{tests/}).
+
+\sect{Data used: real vs simulated}
+\textbf{Real (collected by others; no AI condition).} PEERS free-recall study, OpenNeuro ds004395
+v2.0.0 (Kahana et al.; CC0; doi:10.18112/openneuro.ds004395.v2.0.0; accessed 14 Dec 2026), described
+in Kahana et al. (2024). I used the behavioural files of 172 adults aged 18--30 (1,147 sessions,
+median 3.7 days apart). It supports estimates of practice, reliability and individual differences:
+immediate recall rose from 0.53 (session 0) to 0.60 (session 6), +0.013 per session [95\% CI 0.010, 0.016];
+test--retest $r = 0.78$ [0.71, 0.83] between sessions 1 and 2; single-session ICC 0.70 (immediate) and 0.68
+(end-of-session delayed); delayed minus immediate recall $-0.36$ [$-0.37$, $-0.34$]. These variance components
+and practice slopes set the simulator's parameters.
+It cannot show anything about AI, 24-h retention (its delayed test is end-of-session recall), or digit
+span (not collected); digit-span parameters come from Woods et al. (2011).
+
+\textbf{Synthetic (labelled ``SYNTHETIC -- for pipeline testing only'').} Only from the seeded,
+documented generator \texttt{src/simulate.py}, with every parameter taken from PEERS or Woods et al.
+Used for the power analysis (which needs a known planted effect) and for pipeline tests.
+
+\newpage
+\sect{Power (simulation, under stated assumptions)}
+Power of the primary test (two-sided $\alpha=.05$), 1,000 simulated studies per cell (Monte Carlo SE $\le$ .016),
+using the method of Kumle et al.\ (2021) with variance components and practice estimated from PEERS. The true effect is
+assumed to grow linearly to $d$ at week 4 ($d=0.3 \approx$ 3.6 percentage points, about 1 of 30 words).
+Attrition is assumed missing at random; the 20\% rows lie between the 10\% and 30\% rows shown.
+
+\begin{center}\small
+\begin{tabular}{@{}cc ccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{N enrolled per arm} \\ \cmidrule(l){3-7}
+true week-4 $d$ & attrition & 50 & 100 & 150 & 200 & 300 \\ \midrule
+0.2 & 10\% & 0.14 & 0.23 & 0.32 & 0.41 & 0.60 \\
+0.2 & 30\% & 0.13 & 0.20 & 0.27 & 0.37 & 0.49 \\
+0.3 & 10\% & 0.27 & 0.46 & 0.61 & 0.76 & 0.90 \\
+0.3 & 30\% & 0.24 & 0.40 & 0.53 & 0.70 & 0.84 \\
+0.5 & 10\% & 0.57 & 0.89 & 0.97 & 0.99 & 1.00 \\
+0.5 & 30\% & 0.55 & 0.81 & 0.94 & 0.99 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Under these assumptions, 80\% power needs about 100 per arm for $d=0.5$ and about 250--300 per arm for $d=0.3$;
+$d=0.2$ is not reachable below 300 per arm. Proposed target for discussion: 120 per arm (360 total).
+This is a planning figure, not an estimate of any true effect.
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{../results/power/SYNTHETIC_power_curves.png}\\[-2pt]
+{\footnotesize SYNTHETIC -- for pipeline testing only: simulated power curves (horizontal line at 0.8).}
+\end{center}
+
+\sect{Limitations}
+\begin{itemize}
+\item This is a design package: no data have been collected and no claim about AI and memory is made.
+\item PEERS differs from the planned study in population (paid, practised EEG volunteers), materials,
+spacing and, most importantly, delay; parameters taken from it are assumptions for the planned study, not measurements of it.
+\item Power depends on the assumed effect sizes, a linear growth of the effect over weeks, and
+missing-at-random attrition. All three are assumptions.
+\item The task prototype uses a scripted assistant and placeholder word lists; IRB documents are drafts.
+\end{itemize}
+
+\vspace{2pt}
+{\footnotesize
+\textbf{References.}
+Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabak\c{c}\i{}, \"O., \& Mariman, R. (2025). Generative AI without guardrails can harm learning. \emph{PNAS} 122(26), e2422633122.
+Kahana, M.\,J., Lohnas, L.\,J., Healey, M.\,K., et al. (2024). The Penn Electrophysiology of Encoding and Retrieval Study. \emph{JEP: LMC} 50(9), 1421--1443.
+Kosmyna, N., et al. (2025). Your Brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task. arXiv:2506.08872 (preprint).
+Kumle, L., V\~{o}, M.\,L.-H., \& Draschkow, D. (2021). Estimating power in (generalized) linear mixed models. \emph{Behav.\ Res.\ Methods} 53(6), 2528--2543.
+Risko, E.\,F., \& Gilbert, S.\,J. (2016). Cognitive offloading. \emph{Trends Cogn.\ Sci.} 20(9), 676--688.
+Sparrow, B., Liu, J., \& Wegner, D.\,M. (2011). Google effects on memory. \emph{Science} 333(6043), 776--778.
+Woods, D.\,L., Kishiyama, M.\,M., Yund, E.\,W., et al. (2011). Improving digit span assessment of short-term verbal memory. \emph{J.\ Clin.\ Exp.\ Neuropsychol.} 33(1), 101--111.
+}
+
+\end{document}
