@@ -1,0 +1,35 @@
+{
+  "data_label": "SYNTHETIC \u2013 for pipeline testing only",
+  "exclusions": {
+    "excluded_attention": 2,
+    "excluded_no_baseline": 0,
+    "sessions_dropped_attention": 28,
+    "n_participants": 238,
+    "n_sessions": 858
+  },
+  "model": "word_delayed ~ C(condition, Treatment('no_ai')) * week_c + baseline_span_z + prior_ai_z",
+  "n_participants": 230,
+  "n_obs": 835,
+  "slope_diff_per_week": {
+    "estimate": -0.01430431126118692,
+    "se": 0.00797854849785204,
+    "ci_low": -0.029942266316976916,
+    "ci_high": 0.0013336437946030767,
+    "p": 0.0729975017092325
+  },
+  "week4_diff": {
+    "estimate": -0.058021578370716476,
+    "se": 0.01939857635925367,
+    "ci_low": -0.09604278803485367,
+    "ci_high": -0.020000368706579286,
+    "p": 0.0027804500513287644
+  },
+  "sd_reference": 0.12438761113837647,
+  "d_week4": -0.46645785572784804,
+  "d_week4_ci": [
+    -0.7721250304261389,
+    -0.16079068102955718
+  ],
+  "var_participant": 0.004839419915513242,
+  "var_residual": 0.010632857889198717
+}

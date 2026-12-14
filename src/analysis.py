@@ -238,7 +238,10 @@ def plot_study(d: pd.DataFrame, path: Path, label: str):
     ax.set_ylabel("24-h delayed free recall (proportion)")
     ax.set_xticks([1, 2, 3, 4])
     ax.legend(frameon=False)
-    ax.set_title(label, fontsize=8, color="crimson")
+    ax.set_title(label, fontsize=10, color="crimson", weight="bold")
+    if label.startswith(("SYNTHETIC", "PROTOTYPE")):
+        ax.text(0.5, 0.5, label.split()[0], transform=ax.transAxes, fontsize=48,
+                color="crimson", alpha=0.12, ha="center", va="center", rotation=20)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
