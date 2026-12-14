@@ -11,3 +11,4 @@ data/synthetic/*.csv
 summary/*.aux
 summary/*.log
 summary/*.out
+.claude/
