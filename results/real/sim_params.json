@@ -1,0 +1,12 @@
+{
+  "imm_mean": 0.5559,
+  "imm_sd_person": 0.1121,
+  "imm_sd_session": 0.0662,
+  "imm_practice": 0.0126,
+  "del_mean": 0.2075,
+  "del_sd_person": 0.0719,
+  "del_sd_session": 0.0415,
+  "del_practice": 0.0094,
+  "rho_person": 0.7896,
+  "list_sd_extra": 0.0797
+}

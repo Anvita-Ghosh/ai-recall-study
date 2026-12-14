@@ -1,0 +1,136 @@
+{
+  "data_label": "REAL DATA: PEERS (OpenNeuro ds004395, CC0) - collected by others, no AI condition",
+  "n_subjects": 172,
+  "n_sessions": 1147,
+  "age_range": [
+    18.0,
+    30.0
+  ],
+  "median_days_between_sessions": 3.7144097222222214,
+  "practice_immediate_per_session": {
+    "estimate": 0.01261971420192196,
+    "se": 0.0015369382013423764,
+    "ci_low": 0.009607315327290903,
+    "ci_high": 0.015632113076553017,
+    "p": 2.1945539366522638e-16
+  },
+  "practice_delayed_per_session": {
+    "estimate": 0.0094430878323755,
+    "se": 0.0009734447891563638,
+    "ci_low": 0.007535136045629026,
+    "ci_high": 0.011351039619121973,
+    "p": 2.9946137024350576e-22
+  },
+  "mean_by_session": [
+    {
+      "session": 0,
+      "n": 172,
+      "immediate": 0.5559,
+      "delayed_ffr": 0.2075,
+      "median_day": 0.0
+    },
+    {
+      "session": 1,
+      "n": 167,
+      "immediate": 0.5791,
+      "delayed_ffr": 0.2237,
+      "median_day": 2.9937
+    },
+    {
+      "session": 2,
+      "n": 167,
+      "immediate": 0.6009,
+      "delayed_ffr": 0.2456,
+      "median_day": 6.9994
+    },
+    {
+      "session": 3,
+      "n": 165,
+      "immediate": 0.6254,
+      "delayed_ffr": 0.2663,
+      "median_day": 10.7903
+    },
+    {
+      "session": 4,
+      "n": 163,
+      "immediate": 0.6277,
+      "delayed_ffr": 0.2484,
+      "median_day": 14.96
+    },
+    {
+      "session": 5,
+      "n": 158,
+      "immediate": 0.6267,
+      "delayed_ffr": 0.2535,
+      "median_day": 19.9616
+    },
+    {
+      "session": 6,
+      "n": 155,
+      "immediate": 0.6325,
+      "delayed_ffr": 0.2566,
+      "median_day": 22.9392
+    }
+  ],
+  "delayed_minus_immediate": {
+    "estimate": -0.3555285373472846,
+    "se": 0.0058461116427646325,
+    "ci_low": -0.3669869161671033,
+    "ci_high": -0.3440701585274659,
+    "p": 0.0
+  },
+  "retention_ratio_mean": 0.38987857150915056,
+  "variance_immediate": {
+    "var_person": 0.01255666424564737,
+    "var_session": 0.005308856502589234,
+    "var_session_minus_binomial": 0.004375937998285331,
+    "icc_single_session": 0.7028434503867883,
+    "mean": 0.6061317986721213,
+    "sd_of_person_means": 0.11575056025859182
+  },
+  "variance_delayed_ffr": {
+    "var_person": 0.005167525304875447,
+    "var_session": 0.00242680704878954,
+    "var_session_minus_binomial": 0.001719150664854857,
+    "icc_single_session": 0.6804449771521555,
+    "mean": 0.237528226981352,
+    "sd_of_person_means": 0.0760316259055035
+  },
+  "retest_immediate_ses1_ses2": {
+    "r": 0.7813657476361604,
+    "ci_low": 0.714025486023269,
+    "ci_high": 0.8343811613331668,
+    "p": 2.079672045221373e-35,
+    "n": 166
+  },
+  "retest_immediate_ses0_ses1": {
+    "r": 0.7813111070069441,
+    "ci_low": 0.7141864591119086,
+    "ci_high": 0.8341960354372076,
+    "p": 1.317675000586562e-35,
+    "n": 167
+  },
+  "odd_even_sessions_1to6": {
+    "r": 0.914684321214835,
+    "ci_low": 0.8842454672062461,
+    "ci_high": 0.9373849497639117,
+    "p": 6.851657255222472e-61,
+    "n": 152,
+    "spearman_brown": 0.9554413864260226
+  },
+  "retest_delayed_mean_pairwise_r": 0.7378676373667253,
+  "list_level_residual_sd": 0.1458559953354087,
+  "list_level_extra_sd": 0.07970613515576148,
+  "sim_params": {
+    "imm_mean": 0.5559,
+    "imm_sd_person": 0.1121,
+    "imm_sd_session": 0.0662,
+    "imm_practice": 0.0126,
+    "del_mean": 0.2075,
+    "del_sd_person": 0.0719,
+    "del_sd_session": 0.0415,
+    "del_practice": 0.0094,
+    "rho_person": 0.7896,
+    "list_sd_extra": 0.0797
+  }
+}
